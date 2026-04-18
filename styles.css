@@ -1,0 +1,67 @@
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background-color: #f0f4f8; 
+    border-radius: 12px;
+}
+
+.header {
+    background-color: #1e293b; /* Dark slate */
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.header-title {
+    margin: 0;
+    font-size: 2.5em;
+    color: white;
+}
+
+.tagline {
+    font-size: 1.2em;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+.meta {
+    margin-top: 15px;
+    font-size: 0.9em;
+    border-top: 1px solid #334155;
+    padding-top: 10px;
+}
+
+/* Added some basic formatting for your cards */
+.card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.prompt-box {
+    background: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    padding: 15px;
+    font-style: italic;
+}
+.response-box {
+    background: #f1f5f9;
+    border-left: 4px solid #10b981;
+    padding: 15px;
+    font-style:italic
+}
+.footer{
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.9em;
+    color: #64748b;
+    background-color: #e2e8f0;
+    padding: 10px;
+    border-radius: 8px
+}

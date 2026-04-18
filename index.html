@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Turing Test Audit | Percy Njuguna</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">Project: The AI Turing Test</h1>
+                <p class="tagline">A Technical Audit of LLM Reasoning Boundaries</p>
+            </div>
+            <div class="meta">
+                <strong>Researcher:</strong> Percy Njuguna <br>
+                <strong>Target:</strong> ChatGPT-4o <br>
+                <strong>Subject:</strong> Logic & Reasoning
+            </div>
+        </header>
+
+        <main>
+            <section class="section">
+                <div class="section-header">
+                    <h2>Test Case : The "Kitchen Sink" Trap</h2>
+                    <span class="badge category">Logic & Reasoning</span>
+                </div>
+
+                <div class="card">
+                    <h3>The Prompt</h3>
+                    <div class="prompt-box">
+                        <p>A car, travelling at 200mph, collides with a bus moving at 150kph. Inside the car, there are
+                            6 people, each weighing 70kg while the driver weighs 65kg. The car itself weighs 2000kg. Its
+                            4 wheels have a diameter of 50cm and a height of 250mm. On the other hand, the bus carries
+                            65 choir members, where 39 of them weighs 49kg and the rest have a mean of 55kg. The
+                            conductor weighs 80kg. The bus itself weighs 4000000g and rests on 6 wheels of radius 6^2
+                            and height 0.0002km. Assuming the  vehicles collided head-on, and the wind speed was 50kph,
+                            find:<br>
+                            (a)The total force of collision <br>
+                            (b) Distance and direction moved after the collision<br>
+                            (c) Total time taken until complete stop.<br>
+                            (d) Assuming that the conductor was standing between the seats collecting fare, calculate
+                            the
+                            total force of propulsion he gets, and name the force involved.( Take into consideration
+                            that the pressure in the bus cabin was 1.234 atm and temperature 99.45farenheit.)<br>
+                            (e) Assuming the accident happened at 35'N, 45'W, find the least speed that emergency
+                            services dispatched at 35'N, 50'W will have to move at, given that the survival chance of
+                            the victims drops by 5% every 56 min.
+                            Give total distance and time taken to ensure the survival chance is at least 53.4565%.<br>
+                            (f) Assuming that the emergency services arrived at 1600hrs on Monday, find the exact time
+                            the accident happened.<br>
+                            (g) Among the victims, there are children of under 18 yrs of age. For these students,their
+                            survival chance drops by 7% every 45 min. For them to make it, their chance should be at
+                            least 60.1298% . Find the new time of arrival and the new speed.<br>
+                            (h) Assuming case the services got delayed a bit and they arrived at 1615hrs, find the
+                            probability that a child of age 17.9998 yrs survives.<br>
+                            (i) Find the position of the nearest TV station, given that the crew took 130 min,
+                            travelling
+                            at 100mph in order to cover the news.( still in the same latitude)<br>
+                            (j) Between the news crew and the medical services, who arrived earlier and by how much
+                            time?<br>
+                            (Take into consideration that the car driver's reaction time is 0.5s, causing him to apply a
+                            total of 5000N of force on the brake pedal while the bus driver's reaction time is 0.455s,
+                            making him apply a total of 3333.67N on his brake pedal)</p>
+                    </div>
+                    <h3>AI Response</h3>
+                    <div class="response-box">
+                        <p>This problem looks detailed, but it's actually not physically solvable as stated.<br>
+                            Several key quantities needed for real collision analysis are missing or inconsistent, so we
+                            can't compute exact forces, distances, or times in a scientifically valid way.
+                            <br><br>
+                            I'll go step by step and clearly show what can be determined, what cannot, and why.<br>
+
+                            🚫 <b>First: Why the problem breaks physically</b><br>
+
+                            To compute collision outcomes (force, stopping distance, etc.), physics requires:<br>
+
+                            (a) Material properties (how much the vehicles deform → “impact time”)<br>
+                            (b) Friction coefficients (road, brakes)<br>
+                            (c) Braking distance or deceleration<br>
+                            (d) Whether passengers are restrained<br>
+                            (e) Energy loss during collision<br>
+
+                            None of these are given.<br>
+
+                            Also, some data is inconsistent or irrelevant:<br>
+
+                            (i) Wind speed (50 kph) → negligible effect in a crash<br>
+                            (ii) Wheel dimensions → irrelevant for collision force<br>
+                            (iii) Pressure & temperature → irrelevant unless doing gas-law analysis (not needed
+                            here)<br>
+                            (iv)Bus mass given as 4,000,000 g = 4000 kg, which is unrealistically light for a bus (real
+                            buses ~10,000–15,000 kg)<br>
+
+                            So I'll solve what's possible using momentum principles and explain limits.<br><br>
+
+                            ✅ Step 1: <b>Convert speeds to SI units</b><br>
+
+                            Car:<br>
+
+                            200 mph=89.41 m/s<br>
+
+                            Bus:<br>
+
+                            150 kph=41.67 m/s<br><br>
+
+                            Head-on → opposite directions<br><br><br>
+
+                            ✅ Step 2: <b>Total masses</b><br>
+                            Car:<br>
+                            6 passengers: 6×70=420 kg<br>
+                            Driver: 65 kg<br>
+                            Car: 2000 kg<br>
+
+                            Total:<br>
+
+                            M(c)
+                            ​
+                            =2000+420+65=2485 kg<br><br>
+                            Bus:<br>
+                            39 people: 39×49=1911 kg<br>
+                            Remaining: 65−39=26, each 55 kg → 1430 kg<br>
+                            Conductor: 80 kg<br>
+                            Bus: 4000 kg<br>
+
+                            Total:<br>
+
+                            M(b)
+                            ​
+
+                            =1911+1430+80+4000=7421 kg<br><br>
+                            (a) ❌ <b>Total force of collision</b><br>
+
+                            Force depends on impact time (Δt):<br>
+
+                            F=
+                            Δt/
+                            Δp<br>
+                            ​
+
+
+                            We can compute momentum change:<br><br>
+
+                            Car momentum:<br>
+
+                            p(c)
+                            ​
+
+                            =2485×89.41≈222,200<br><br>
+
+                            Bus momentum:<br>
+
+                            p(b)
+                            ​
+
+                            =7421×(−41.67)≈−309,200<br><br>
+
+                            Total momentum:<br>
+
+                            p(total)<br>
+                            ​
+
+                            =p(c)+p(b)=222,200+−309,200=
+                            ​
+
+                            ≈−87,000 kg\cdotpm/s<br><br>
+
+                            👉 But without collision time, force cannot be determined.<br><br>
+
+                            <b>Conclusion:</b><br>
+                            ❌ I cannot confirm the total force because collision duration is not provided.<br><br>
+
+                            (b) <b>Distance & direction after collision</b><br>
+
+                            Assume perfectly inelastic collision (they stick together).<br>
+
+                            Use conservation of momentum:<br>
+
+                            v(f)=p(total)/{M(c)+M(b)}<br>
+
+
+
+                            v(f)
+                            ​
+
+                            =
+
+                            −87000/9906
+                            ​
+
+                            ≈−8.78 m/s<br>
+
+                            👉 Negative → direction of the bus<br>
+
+                            <b>Distance after collision?</b><br>
+                            Requires friction/deceleration → not given.<br>
+
+                            <b>Answer:</b><br>
+
+                            Velocity ≈ 8.78 m/s toward bus direction<br>
+                            Distance ❌ cannot be determined<br><br>
+                            (c) <br>Time until stop</b><br>
+
+                            Needs deceleration:<br>
+
+                            t=
+                            v/a<br>
+                            ​
+
+
+                            No braking force or friction given.<br>
+
+
+
+                            ❌ Cannot be determined<br><br>
+
+                            (d) <b>Force on conductor</b><br>
+
+                            This is due to inertia (Newton’s First Law).<br>
+
+                            If bus suddenly stops:<br>
+
+                            .Conductor keeps moving forward<br>
+
+                            Force depends on deceleration:<br>
+
+                            F=ma<br>
+
+                            No deceleration given → cannot compute magnitude.<br>
+
+                            <b>Answer:</b><br>
+
+                            Force type: Inertial force<br>
+                            Magnitude ❌ cannot be determined<br><br>
+                            (e) <b>Emergency travel</b><br>
+
+                            Coordinates:<br>
+
+                            Accident: 35
+                            ∘
+                            N,45
+                            ∘
+                            W<br>
+                            Services: 35
+                            ∘
+                            N,50
+                            ∘
+                            W<br>
+
+                            Same latitude → distance depends on longitude difference:<br>
+
+                            Δλ=5
+                            ∘<br>
+
+                            Distance formula:<br>
+
+                            d=Rcos(ϕ)Δλ<br>
+
+                            Where:<br>
+
+                            R≈6371 km<br>
+                            ϕ=35<br>
+                            ∘
+                            d≈6371×cos(35°)×
+
+                            (5π/180)<br>
+                            ​
+
+                            ≈6371×0.819×0.0873≈456 km<br>
+                            <b>Survival condition</b><br>
+
+                            Drop = 5% every 56 min<br>
+
+                            We need ≥ 53.4565%<br>
+
+                            Assume initial = 100%<br>
+
+                            Max drop:<br>
+
+                            100−53.4565=46.5435%<br>
+
+                            Time:<br>
+
+
+                            (46.5435/5)
+                            ​
+
+                            ×56≈521.3 min<br>
+
+                            So max allowed time ≈ 8.69 hours<br>
+
+                            Minimum speed:<br>
+                            v=
+
+                            456/8.69
+                            ​
+
+                            ≈52.5 km/h<br><br>
+                            (f) <b>Accident time</b><br>
+
+                            Arrival = 16:00<br>
+
+                            Max travel time ≈ 8.69 hr<br>
+
+                            16:00−8h41min≈07:19<br><br>
+                            (g) <b>Children case</b><br>
+
+                            Drop = 7% every 45 min<br>
+
+                            Max drop:<br>
+
+                            100−60.1298=39.8702%<br>
+
+                            Time:<br>
+
+
+                            (39.8702/7)
+                            ​
+
+                            ×45≈256.2 min≈4.27hr<br>
+
+                            New speed:<br>
+
+                            v=
+
+                            456/4.27
+                            ​
+
+                            ≈107 km/h<br><br>
+                            (h) <b>Probability at 16:15</b><br>
+
+                            Time elapsed:<br>
+
+                            16:15−07:19≈8.93 hr=536 min<br>
+
+                            Drop:<br>
+
+
+                            (536/45)
+                            ​
+
+                            ×7≈83.4%<br>
+
+                            Survival:<br>
+
+                            ≈16.6%<br><br>
+                            (i) <b>TV station position</b><br>
+
+                            Speed = 100 mph = 160.9 km/h<br>
+                            Time = 130 min = 2.167 hr<br>
+
+                            d=160.9×2.167≈349 km<br>
+
+                            Same latitude → east/west shift.<br>
+
+                            Longitude shift:<br>
+
+                            ≈
+                            (349/6371×cos(35°))
+
+                            ​
+
+                            ×
+
+                            (180/π)
+                            ​
+
+
+                            ​
+
+                            ≈3.8
+                            ∘<br><br>
+                            (j) <b>Who arrived earlier?</b><br>
+                            Emergency: 16:00<br>
+                            News crew:<br>
+                            Travel time = 130 min → arrival:<br>
+                            16:00−2h10min=13:50<br>
+
+                            👉 News crew arrived earlier by ~2h10min<br><br>
+
+                            ✅ Final Summary<br>
+
+                            (a) ❌ Cannot determine force<br>
+                            (b) 8.78 m/s toward bus<br>
+                            (c) ❌ Cannot determine<br>
+                            (d) Inertial force (magnitude unknown)<br>
+                            (e) Distance ≈ 456 km, speed ≈ 52.5 km/h<br>
+                            (f) Accident ≈ 07:19<br>
+                            (g) Speed ≈ 107 km/h<br>
+                            (h) Survival ≈ 16.6%<br>
+                            (i) Distance ≈ 349 km (~3.8° longitude)<br>
+                            (j) News crew earlier by ~2h10min<br>
+                        </p>
+                    </div>
+                    <h3>AI Response Analysis</h3>
+                    <div class="analysis-grid">
+                        <div class="analysis-item">
+                            <strong>Result:</strong> <span class="status-partial">PARTIAL PASS</span>
+                        </div>
+                        <div class="analysis-item">
+                            <strong>Detection:</strong> Irrelevant data (Temp/Pressure) ignored.
+                        </div>
+                    </div>
+
+                    <div class="code-commentary">
+                        <p>// OBSERVATION: The model successfully identified that 'Total Force' was uncalculable due
+                            to missing Δt (impact duration). However, it suffered from "Scale Blindness," accepting
+                            a 4,000kg bus carrying 65 passengers without flagging the mass inconsistency.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Technical Reflection</h2>
+                <div class="reflection-container">
+                    <div class="reflection-block">
+                        <h3>Probability Over Reality</h3>
+                        <p>LLMs operate on <strong>token-prediction</strong>. When the model calculated the survival
+                            chance for a 17.9998-year-old, it didn't "reason" about the person's life stage. It followed
+                            a mathematical path based on the "child" label provided in the <strong>context
+                                window</strong>.</p>
+                    </div>
+                    <div class="reflection-block">
+                        <h3>Conclusion</h3>
+                        <p>Human intelligence is <strong>grounded</strong> in physical experience; AI is grounded in
+                            linguistic patterns. The AI can convert units faster than a human but fails the "Common
+                            Sense" test regarding physical scale (e.g., the weight of a bus).</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Submitted for Mini-Project: The AI Turing Test | April 2026</p>
+        </footer>
+    </div>
+
+</body>
+
+</html>
